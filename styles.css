@@ -65,10 +65,12 @@ body {
 }
 
 @media (max-width: 480px) {
+
   html,
   body {
     background: var(--pink-frame-bg);
   }
+
   .phone-screen-poster {
     width: 100vw;
     max-width: 100vw;
