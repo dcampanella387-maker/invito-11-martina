@@ -19,10 +19,8 @@ let posterConfig = { ...DEFAULT_POSTER_CONFIG };
 function loadPosterConfig() {
   try {
     localStorage.removeItem("invito_11_poster_config");
-    const saved = localStorage.getItem("invito_11_martina_config");
-    if (saved) {
-      posterConfig = { ...DEFAULT_POSTER_CONFIG, ...JSON.parse(saved) };
-    }
+    localStorage.removeItem("invito_11_martina_config");
+    posterConfig = { ...DEFAULT_POSTER_CONFIG };
   } catch (e) {
     posterConfig = { ...DEFAULT_POSTER_CONFIG };
   }
@@ -51,7 +49,7 @@ function renderPosterTexts() {
 
   Object.keys(fields).forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.textContent = fields[id];
+    if (el) el.textContent = fields[id] || "";
   });
 }
 
